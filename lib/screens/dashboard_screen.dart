@@ -3,6 +3,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:nusantara_trail/screens/login_screen.dart';
 import 'package:nusantara_trail/utils/auth_service.dart';
 import 'detail_screen.dart';
+import 'wisata_list_screen.dart';
 import '../utils/session_service.dart';
 import '../models/user_model.dart';
 
@@ -65,7 +66,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _buildHeader(),
               const SizedBox(height: 24),
               _buildScanCard(context),
-              const SizedBox(height: 28),
+              const SizedBox(height: 14),
+              _buildListButton(context),
+              const SizedBox(height: 14),
               _buildHowToUse(),
               const SizedBox(height: 28),
               _buildInfoSection(),
@@ -348,6 +351,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
       ),
     ).whenComplete(() => controller.dispose());
+  }
+
+  Widget _buildListButton(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton.icon(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF2D5016),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+          icon: const Icon(Icons.list_rounded, size: 20),
+          label: const Text('Daftar Wisata', style: TextStyle(fontSize: 16)),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const WisataListScreen()),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   Widget _buildHowToUse() {
